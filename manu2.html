@@ -1,1 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiikawa - El Mundo del Encanto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF0F5 50%, #E5F5FF 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, #FFB6D9 0%, #FFD4E5 100%);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #FF1493;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #E91E63;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: rgba(255, 192, 203, 0.9);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #FFE5E5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            border-radius: 20px;
+            margin: 30px 0;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #FF1493;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .image-box {
+            text-align: center;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .image-box img:hover {
+            transform: scale(1.05);
+        }
+
+        .text-box {
+            padding: 20px;
+        }
+
+        .text-box p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .character-card {
+            background: linear-gradient(135deg, #FFE5E5 0%, #FFF0F5 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 3px solid #FFB6D9;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .character-card h3 {
+            color: #FF1493;
+            margin: 15px 0;
+            font-size: 1.5em;
+        }
+
+        .character-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #FFE5E5, #FFF0F5, #E5F5FF);
+            padding: 20px;
+            border-left: 5px solid #FF1493;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.05em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #FFB6D9, #FFE5E5);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-box h3 {
+            color: #FF1493;
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .stat-box p {
+            color: #666;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #FFB6D9 0%, #FFD4E5 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+        }
+
+        .heart {
+            color: #FF1493;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @media (max-width: 768px) {
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌸 Chiikawa 🌸</h1>
+        <p class="subtitle">El Mundo Adorable de los Pequeños Guerreros</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#personajes">Personajes</a>
+        <a href="#historia">Historia</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#galeria">Galería</a>
+    </nav>
+
+    <div class="container">
+        <!-- Sección Inicio -->
+        <section id="inicio">
+            <h2>¿Qué es Chiikawa?</h2>
+            <div class="section-content">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1578733501619-f2419270259d?w=400&h=400&fit=crop" alt="Chiikawa">
+                </div>
+                <div class="text-box">
+                    <p><strong>Chiikawa</strong> es un adorable manga y anime que nos transporta a un mundo fantástico lleno de criaturas diminutas y peligrosas misiones.</p>
+                    <p>El manga fue creado por <strong>Nagano Tutu</strong> y se ha convertido en un fenómeno global gracias a su encantador estilo artístico y su narrativa única.</p>
+                    <p>La serie combina elementos de aventura, humor y ternura, siguiendo a pequeños guerreros que luchan contra monstruos gigantes para ellos.</p>
+                    <div class="highlight">
+                        <strong>💫 Dato Curioso:</strong> ¡A pesar de ser tan pequeños, nuestros héroes no se rinden ante ningún desafío!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Personajes -->
+        <section id="personajes">
+            <h2>Personajes Principales</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666; font-size: 1.1em;">Conoce a los adorables protagonistas de esta aventura</p>
+            
+            <div class="character-grid">
+                <div class="character-card">
+                    <img src="https://images.unsplash.com/photo-1530268729831-4be0926c9dcf?w=250&h=250&fit=crop" alt="Chiikawa" style="border-radius: 15px; width: 100%; height: 200px; object-fit: cover;">
+                    <h3>Chiikawa</h3>
+                    <p><strong>El Protagonista</strong></p>
+                    <p>Un pequeño y valiente guerrero con un gran corazón. A pesar de su tamaño diminuto, posee un coraje inquebrantable y siempre está listo para ayudar a sus amigos.</p>
+                </div>
+
+                <div class="character-card">
+                    <img src="https://images.unsplash.com/photo-1530268729831-4be0926c9dcf?w=250&h=250&fit=crop" alt="Hachiware" style="border-radius: 15px; width: 100%; height: 200px; object-fit: cover;">
+                    <h3>Hachiware</h3>
+                    <p><strong>El Compañero Leal</strong></p>
+                    <p>Un amigo inseparable de Chiikawa. Es inteligente, cuidadoso y siempre piensa en las consecuencias antes de actuar, equilibrando la impulsividad de Chiikawa.</p>
+                </div>
+
+                <div class="character-card">
+                    <img src="https://images.unsplash.com/photo-1530268729831-4be0926c9dcf?w=250&h=250&fit=crop" alt="Usagi" style="border-radius: 15px; width: 100%; height: 200px; object-fit: cover;">
+                    <h3>Usagi</h3>
+                    <p><strong>El Guerrero Sensible</strong></p>
+                    <p>Una pequeña guerrera de buen corazón. Aunque parece frágil, posee una gran fuerza interior y una determinación admirable para proteger a quienes ama.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Historia -->
+        <section id="historia">
+            <h2>La Historia</h2>
+            <div class="section-content">
+                <div class="text-box">
+                    <p>En un mundo donde las criaturas son excepcionalmente pequeñas, nuestros héroes enfrentan desafíos enormes. Lo que para nosotros sería un pequeño insecto, para ellos es un monstruo gigante.</p>
+                    <p>Chiikawa y sus amigos son guerreros entrenados que se despiertan cada día sin recordar casi nada de su pasado, pero con un propósito claro: sobrevivir y proteger a su comunidad.</p>
+                    <p>A medida que avanzan en sus misiones, descubren verdades profundas sobre su mundo, su pasado y el misterio que rodea su existencia.</p>
+                    <div class="highlight">
+                        <strong>✨ Tema Central:</strong> La importancia de la amistad, el coraje y la perseverancia ante la adversidad.
+                    </div>
+                </div>
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&h=400&fit=crop" alt="Aventura">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Características -->
+        <section id="caracteristicas">
+            <h2>¿Por Qué Amamos Chiikawa?</h2>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>🎨 Estilo Artístico</h3>
+                    <p>Adorable y cautivador, con detalles que lo hacen irresistible</p>
+                </div>
+                <div class="stat-box">
+                    <h3>🎭 Humor</h3>
+                    <p>Momentos cómicos que te harán reír constantemente</p>
+                </div>
+                <div class="stat-box">
+                    <h3>💖 Emociones</h3>
+                    <p>Escenas profundas que tocan el corazón</p>
+                </div>
+                <div class="stat-box">
+                    <h3>🗡️ Acción</h3>
+                    <p>Batallas épicas a escala diminuta pero intensa</p>
+                </div>
+            </div>
+
+            <div class="section-content" style="margin-top: 40px;">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1535016120754-fd45c442447b?w=400&h=400&fit=crop" alt="Características">
+                </div>
+                <div class="text-box">
+                    <h3 style="color: #FF1493; margin-bottom: 15px;">Lo que Hace Especial a Chiikawa</h3>
+                    <p><strong>1. Mundovisión Única:</strong> El manga presenta un perspectiva creativa donde todo es enorme desde la visión de los personajes.</p>
+                    <p><strong>2. Desarrollo de Personajes:</strong> Cada personaje tiene un arco bien desarrollado y significativo.</p>
+                    <p><strong>3. Narrativa Envolvente:</strong> La historia mantiene misterios que te mantienen esperando el siguiente capítulo.</p>
+                    <p><strong>4. Conexión Emocional:</strong> Los lectores se sienten profundamente conectados con los personajes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Galería -->
+        <section id="galeria">
+            <h2>Galería de Momentos</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666;">Algunos de los momentos más entrañables de la serie</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1530268729831-4be0926c9dcf?w=300&h=300&fit=crop" alt="Momento 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578733501619-f2419270259d?w=300&h=300&fit=crop" alt="Momento 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=300&h=300&fit=crop" alt="Momento 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1535016120754-fd45c442447b?w=300&h=300&fit=crop" alt="Momento 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578733501619-f2419270259d?w=300&h=300&fit=crop" alt="Momento 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1530268729831-4be0926c9dcf?w=300&h=300&fit=crop" alt="Momento 6">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Final -->
+        <section style="text-align: center; background: linear-gradient(135deg, #FFE5E5 0%, #FFF0F5 100%);">
+            <h2>🌸 Únete a la Aventura 🌸</h2>
+            <p style="font-size: 1.2em; color: #666; margin: 20px 0;">Chiikawa nos enseña que el tamaño no determina el valor de una persona. Aunque seamos pequeños, podemos hacer grandes cosas.</p>
+            <div class="highlight" style="background: white; border-left-color: #FF69B4;">
+                <span class="heart">❤️</span> 
+                <strong>Recuerda:</strong> La verdadera fuerza viene del coraje, la amistad y la determinación.
+                <span class="heart">❤️</span>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>🌸 <strong>Página Dedicada a Chiikawa</strong> 🌸</p>
+        <p>Creada con <span class="heart">❤️</span> para todos los fans</p>
+        <p style="margin-top: 15px; font-size: 0.9em;">© 2026 - Celebrando el Mundo Adorable de Chiikawa</p>
+    </footer>
+</body>
+</html>
